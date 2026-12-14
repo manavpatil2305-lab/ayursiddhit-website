@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="logo.png">
-    <meta name="theme-color" content="#0D3B26">
+    <meta name="theme-color" content="#0A3622">
     <title>Ayursiddhit Naturals | Dr. Prasiddhi Patil</title>
 
     <meta name="description" content="Premium 100% natural Ayurvedic healing soaps, face packs, and hair oils formulated by Dr. Prasiddhi Patil. Pure, clinical, and Made in India.">
@@ -17,12 +17,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-    <!-- 3D & Motion Engines -->
+    <!-- Ambient 3D Hero & Smooth Motion -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 
     <!-- Payments & Live SDK -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -30,43 +29,46 @@
 
     <style>
         :root {
-            --emerald: #0D3B26;
-            --emerald-dark: #072618;
-            --emerald-soft: rgba(13, 59, 38, 0.08);
-            --gold: #C9A24D;
-            --gold-light: #E8D29B;
-            --gold-soft: rgba(201, 162, 77, 0.14);
+            --emerald: #0A3622;
+            --emerald-mid: #124D32;
+            --emerald-dark: #062115;
+            --emerald-soft: rgba(10, 54, 34, 0.08);
+            --gold: #C89D46;
+            --gold-light: #EBD49E;
+            --gold-soft: rgba(200, 157, 70, 0.14);
+            --terracotta: #B85D3B;
             --crimson: #9B1C1C;
-            --bg: #FBF9F4;
-            --bg-elevated: #F3EFE6;
+            --bg: #FAF6EE;
+            --bg-elevated: #F1EAE0;
             --card-bg: #FFFFFF;
-            --text: #1C2420;
-            --text-muted: #6B7570;
-            --border: #E8E2D5;
-            --glass: rgba(251, 249, 244, 0.85);
-            --shadow-sm: 0 4px 16px rgba(13, 59, 38, 0.05);
-            --shadow-md: 0 14px 36px rgba(13, 59, 38, 0.11);
-            --radius-sm: 10px;
+            --text: #18221D;
+            --text-muted: #65706A;
+            --border: #E5DDD0;
+            --glass: rgba(250, 246, 238, 0.88);
+            --shadow-sm: 0 4px 14px rgba(10, 54, 34, 0.05);
+            --shadow-md: 0 12px 30px rgba(10, 54, 34, 0.09);
+            --radius-sm: 12px;
             --radius-md: 18px;
             --radius-lg: 24px;
         }
 
         [data-theme="dark"] {
-            --emerald: #175C3B;
-            --emerald-dark: #0A1E14;
-            --emerald-soft: rgba(23, 92, 59, 0.22);
-            --gold: #D9B664;
-            --gold-light: #F0D99B;
-            --gold-soft: rgba(217, 182, 100, 0.16);
-            --bg: #0B120E;
-            --bg-elevated: #121D17;
-            --card-bg: #142019;
+            --emerald: #196140;
+            --emerald-mid: #217A51;
+            --emerald-dark: #071710;
+            --emerald-soft: rgba(25, 97, 64, 0.24);
+            --gold: #DBB563;
+            --gold-light: #F2DFAC;
+            --gold-soft: rgba(219, 181, 99, 0.16);
+            --bg: #09100C;
+            --bg-elevated: #101B15;
+            --card-bg: #132019;
             --text: #F2F5F3;
-            --text-muted: #98A69E;
-            --border: #223329;
-            --glass: rgba(11, 18, 14, 0.88);
+            --text-muted: #93A39B;
+            --border: #1F3127;
+            --glass: rgba(9, 16, 12, 0.9);
             --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -74,19 +76,19 @@
         html { top: 0 !important; height: auto; min-height: 100%; scroll-behavior: smooth; }
         body {
             margin: 0;
-            padding-bottom: 96px;
+            padding-bottom: 98px;
             top: 0 !important;
             position: static !important;
             min-height: 100vh;
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
-            transition: background 0.35s ease, color 0.35s ease;
+            transition: background 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
             overscroll-behavior-x: none;
         }
 
-        h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.2px; }
         .hidden { display: none !important; }
 
         /* TOP PROMO TICKER */
@@ -95,7 +97,7 @@
             color: var(--gold-light);
             padding: 7px 0;
             font-size: 0.72rem;
-            font-weight: 500;
+            font-weight: 600;
             letter-spacing: 1.4px;
             text-transform: uppercase;
             overflow: hidden;
@@ -135,17 +137,17 @@
         }
         .h-row { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 10px; }
         .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .h-logo { height: 42px; width: 42px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; box-shadow: 0 4px 14px rgba(201,162,77,0.3); }
-        .h-text { font-family: 'Playfair Display', serif; font-size: 1.22rem; font-weight: 700; line-height: 1.1; color: var(--emerald); letter-spacing: 0.2px; }
+        .h-logo { height: 42px; width: 42px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; box-shadow: 0 3px 12px rgba(200,157,70,0.28); }
+        .h-text { font-family: 'Cormorant Garamond', serif; font-size: 1.38rem; font-weight: 700; line-height: 1.05; color: var(--emerald); }
         [data-theme="dark"] .h-text { color: var(--gold-light); }
-        .h-text span { font-family: 'Outfit', sans-serif; color: var(--gold); font-size: 0.62rem; display: block; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px; }
+        .h-text span { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--gold); font-size: 0.62rem; display: block; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px; }
         .h-actions { display: flex; align-items: center; gap: 8px; }
 
         .icon-pill-btn {
             width: 36px; height: 36px; border-radius: 50%;
             border: 1px solid var(--border); background: var(--card-bg);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 1rem; transition: 0.2s;
+            cursor: pointer; font-size: 1rem; transition: transform 0.2s;
             box-shadow: var(--shadow-sm);
         }
         .icon-pill-btn:active { transform: scale(0.92); }
@@ -159,7 +161,7 @@
             display: flex; align-items: center;
             box-shadow: var(--shadow-sm);
         }
-        .goog-te-gadget-simple span { color: var(--text) !important; font-size: 0.74rem; font-family: 'Outfit', sans-serif !important; font-weight: 500; text-decoration: none !important; }
+        .goog-te-gadget-simple span { color: var(--text) !important; font-size: 0.74rem; font-family: 'Plus Jakarta Sans', sans-serif !important; font-weight: 500; text-decoration: none !important; }
         .goog-te-banner-frame, .skiptranslate iframe, .goog-tooltip, .goog-te-gadget-simple img { display: none !important; }
         .goog-text-highlight { background: transparent !important; border: none !important; box-shadow: none !important; }
 
@@ -175,13 +177,13 @@
         }
         .tab-btn-main {
             flex: 1; text-align: center; padding: 9px 8px;
-            border-radius: 999px; font-weight: 500; cursor: pointer;
-            font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase;
+            border-radius: 999px; font-weight: 600; cursor: pointer;
+            font-size: 0.76rem; letter-spacing: 0.9px; text-transform: uppercase;
             transition: all 0.25s ease;
         }
         .tab-btn-main.active {
             background: var(--emerald); color: var(--gold-light);
-            font-weight: 600; box-shadow: 0 4px 14px rgba(13, 59, 38, 0.24);
+            box-shadow: 0 4px 12px rgba(10, 54, 34, 0.22);
         }
         .tab-btn-main.inactive { color: var(--text-muted); background: transparent; }
 
@@ -198,25 +200,23 @@
         }
         [data-theme="dark"] #t-offer-banner { color: var(--gold-light); }
 
-        /* 3D INTERACTIVE HERO STAGE */
+        /* AMBIENT 3D BOTANICAL HERO BANNER (ZERO PHONE-TILT WOBBLE) */
         .hero-3d-stage {
             position: relative;
             margin: 14px 16px 4px;
             max-width: 1168px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 190px;
+            height: 185px;
             border-radius: var(--radius-lg);
             overflow: hidden;
-            background: radial-gradient(circle at 75% 35%, #175C3B 0%, #09291A 65%, #05180F 100%);
-            border: 1px solid rgba(201, 162, 77, 0.35);
-            box-shadow: 0 16px 38px rgba(13, 59, 38, 0.18);
+            background: linear-gradient(135deg, #062115 0%, #0A3622 55%, #16593A 100%);
+            border: 1px solid rgba(200, 157, 70, 0.4);
+            box-shadow: 0 14px 34px rgba(10, 54, 34, 0.16);
             display: flex;
             align-items: center;
             padding: 20px 22px;
         }
         @media (min-width: 768px) {
-            .hero-3d-stage { height: 230px; padding: 28px 36px; margin-left: auto; margin-right: auto; }
+            .hero-3d-stage { height: 225px; padding: 28px 36px; margin-left: auto; margin-right: auto; }
         }
         #ayur-3d-canvas {
             position: absolute;
@@ -225,38 +225,39 @@
             height: 100%;
             display: block;
             z-index: 1;
+            pointer-events: none;
         }
         .hero-3d-content {
             position: relative;
             z-index: 2;
-            max-width: 62%;
+            max-width: 64%;
             pointer-events: none;
         }
         .hero-kicker {
             display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 600;
+            font-size: 0.64rem;
+            font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--gold-light);
-            background: rgba(201, 162, 77, 0.14);
-            border: 1px solid rgba(201, 162, 77, 0.3);
+            background: rgba(200, 157, 70, 0.16);
+            border: 1px solid rgba(200, 157, 70, 0.35);
             padding: 4px 10px;
             border-radius: 999px;
             margin-bottom: 8px;
         }
         .hero-3d-content h1 {
             margin: 0 0 6px;
-            font-size: 1.35rem;
-            line-height: 1.2;
-            color: #FBF9F4;
-            font-weight: 600;
+            font-size: 1.5rem;
+            line-height: 1.15;
+            color: #FAF6EE;
+            font-weight: 700;
         }
-        @media (min-width: 768px) { .hero-3d-content h1 { font-size: 1.85rem; } }
+        @media (min-width: 768px) { .hero-3d-content h1 { font-size: 2.05rem; } }
         .hero-3d-content p {
             margin: 0;
             font-size: 0.78rem;
-            color: rgba(251, 249, 244, 0.78);
+            color: rgba(250, 246, 238, 0.82);
             line-height: 1.45;
         }
 
@@ -268,7 +269,7 @@
         #search-box {
             margin: 0; width: 100%; border: 1px solid var(--border);
             border-radius: 14px; padding: 12px 16px 12px 42px;
-            font-size: 0.92rem; background: var(--card-bg); color: var(--text);
+            font-size: 0.9rem; background: var(--card-bg); color: var(--text);
             box-shadow: var(--shadow-sm); outline: none; transition: border 0.2s;
         }
         #search-box:focus { border-color: var(--gold); }
@@ -284,13 +285,13 @@
         .cat-btn {
             background: var(--card-bg); color: var(--text-muted);
             border: 1px solid var(--border); padding: 7px 16px;
-            border-radius: 999px; font-weight: 500; white-space: nowrap;
-            cursor: pointer; font-size: 0.78rem; letter-spacing: 0.5px;
+            border-radius: 999px; font-weight: 600; white-space: nowrap;
+            cursor: pointer; font-size: 0.76rem; letter-spacing: 0.5px;
             transition: all 0.2s ease;
         }
         .cat-btn.active-cat {
             background: var(--emerald); color: var(--gold-light);
-            border-color: var(--emerald); font-weight: 600;
+            border-color: var(--emerald);
         }
 
         /* DYNAMIC IMAGE BANNERS */
@@ -313,11 +314,10 @@
         }
         .trust-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 
-        /* 3D PRODUCT GRID */
+        /* ROCK-SOLID PRODUCT GRID (NO GYRO WOBBLE) */
         .product-grid {
             display: grid; grid-template-columns: repeat(2, 1fr);
             gap: 13px; padding: 12px 16px 24px; max-width: 1200px; margin: 0 auto;
-            perspective: 1000px;
         }
         @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; } }
 
@@ -325,60 +325,70 @@
             background: var(--card-bg); border-radius: var(--radius-md);
             border: 1px solid var(--border); box-shadow: var(--shadow-sm);
             overflow: hidden; display: flex; flex-direction: column;
-            transform-style: preserve-3d;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             position: relative;
         }
-        .p-card:hover {
-            box-shadow: 0 18px 38px rgba(13, 59, 38, 0.14);
-            border-color: rgba(201, 162, 77, 0.55);
+        @media (hover: hover) {
+            .p-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-md);
+                border-color: rgba(200, 157, 70, 0.6);
+            }
+            .p-card:hover .p-img { transform: scale(1.05); }
         }
         .p-img-container {
             position: relative; width: 100%; padding-top: 100%;
             cursor: pointer; background: var(--bg-elevated); overflow: hidden;
         }
-        .p-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-        .p-card:hover .p-img { transform: scale(1.06); }
+        .p-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
 
         .p-badge {
             position: absolute; top: 8px; left: 8px;
-            background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.94);
             color: var(--emerald); padding: 4px 9px; border-radius: 999px;
             font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
             letter-spacing: 0.6px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            transform: translateZ(16px);
+            overflow: hidden;
         }
+        .p-badge::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(200,157,70,0.35), transparent);
+            animation: badgeShimmer 3.5s infinite;
+        }
+        @keyframes badgeShimmer { 0% { left: -100%; } 45%, 100% { left: 160%; } }
         .p-badge.vip-badge { background: var(--emerald); color: var(--gold-light); }
 
-        .p-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; transform: translateZ(10px); }
+        .p-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
         .p-details h4 {
-            margin: 0 0 6px; font-family: 'Playfair Display', serif;
-            font-size: 0.95rem; font-weight: 600; color: var(--text);
-            line-height: 1.3; cursor: pointer;
+            margin: 0 0 6px; font-family: 'Cormorant Garamond', serif;
+            font-size: 1.06rem; font-weight: 700; color: var(--text);
+            line-height: 1.25; cursor: pointer;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
             min-height: 2.5em;
         }
         .p-price-row { margin-bottom: 10px; display: flex; align-items: baseline; gap: 6px; }
-        .p-price { color: var(--emerald); font-size: 1.05rem; font-weight: 700; }
+        .p-price { color: var(--emerald); font-size: 1.04rem; font-weight: 700; }
         [data-theme="dark"] .p-price { color: var(--gold-light); }
 
         .p-actions { margin-top: auto; display: flex; gap: 6px; }
         .btn-cart {
             background: var(--emerald-soft); border: 1px solid transparent;
             color: var(--emerald); padding: 9px 6px; border-radius: var(--radius-sm);
-            font-weight: 600; flex: 1; font-size: 0.76rem; cursor: pointer;
-            transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+            font-weight: 600; flex: 1; font-size: 0.75rem; cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
         }
         [data-theme="dark"] .btn-cart { color: var(--gold-light); border-color: var(--border); }
         .btn-buy {
-            background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+            background: linear-gradient(135deg, var(--emerald-mid), var(--emerald-dark));
             border: 1px solid var(--emerald);
             color: var(--gold-light); padding: 9px 6px; border-radius: var(--radius-sm);
-            font-weight: 600; flex: 1.15; font-size: 0.76rem; cursor: pointer;
-            transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
-            box-shadow: 0 4px 12px rgba(13, 59, 38, 0.18);
+            font-weight: 600; flex: 1.15; font-size: 0.75rem; cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(10, 54, 34, 0.18);
         }
-        .btn-buy:active, .btn-cart:active { transform: scale(0.96); }
+        .btn-buy:active, .btn-cart:active { transform: scale(0.95); }
 
         .p-qty {
             display: flex; align-items: center; justify-content: space-between;
@@ -404,7 +414,7 @@
         .back-btn {
             background: var(--card-bg); color: var(--text);
             border: 1px solid var(--border); padding: 8px 14px;
-            border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+            border-radius: 999px; font-weight: 600; font-size: 0.76rem;
             cursor: pointer; margin-bottom: 14px; display: inline-flex;
             align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.8px;
             box-shadow: var(--shadow-sm);
@@ -413,8 +423,8 @@
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         input, textarea, select {
             width: 100%; padding: 13px 14px; border: 1px solid var(--border);
-            border-radius: 12px; margin-bottom: 12px; font-size: 0.92rem;
-            background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif;
+            border-radius: 12px; margin-bottom: 12px; font-size: 0.9rem;
+            background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif;
             transition: border 0.2s, background 0.2s;
         }
         input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); background: var(--card-bg); }
@@ -424,12 +434,12 @@
         .pay-card {
             border: 1.5px solid var(--border); padding: 13px 10px; border-radius: 12px;
             text-align: center; cursor: pointer; background: var(--bg);
-            font-weight: 500; font-size: 0.86rem; transition: 0.2s;
+            font-weight: 600; font-size: 0.84rem; transition: 0.2s;
             display: flex; align-items: center; justify-content: center; gap: 6px;
         }
         .pay-card:has(input[type="radio"]:checked) {
             border-color: var(--emerald); background: var(--emerald-soft);
-            color: var(--emerald); font-weight: 700;
+            color: var(--emerald);
         }
         [data-theme="dark"] .pay-card:has(input[type="radio"]:checked) { color: var(--gold-light); border-color: var(--gold); }
 
@@ -445,7 +455,7 @@
             color: transparent; display: flex; justify-content: center; align-items: center;
             font-weight: 700; font-size: 0.72rem; margin-bottom: 6px;
         }
-        .active-circle { background: var(--emerald); color: var(--gold-light); box-shadow: 0 3px 10px rgba(13,59,38,0.25); }
+        .active-circle { background: var(--emerald); color: var(--gold-light); box-shadow: 0 3px 10px rgba(10,54,34,0.25); }
         .status-text { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; text-align: center; }
         .active-text { color: var(--text); font-weight: 700; }
 
@@ -459,12 +469,12 @@
         .product-carousel-track::-webkit-scrollbar { display: none; }
         .product-carousel-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .product-carousel-slide img { width: 100%; max-height: 360px; object-fit: contain; cursor: zoom-in; border-radius: 10px; }
-        .gdot { height: 7px; width: 7px; margin: 0 4px; background: rgba(107,117,112,0.35); border-radius: 50%; display: inline-block; transition: 0.25s; }
+        .gdot { height: 7px; width: 7px; margin: 0 4px; background: rgba(101,112,106,0.35); border-radius: 50%; display: inline-block; transition: 0.25s; }
         .gdot.active { background: var(--emerald); width: 20px; border-radius: 999px; }
 
         /* MODALS */
         #upsell-overlay, #consult-overlay {
-            position: fixed; inset: 0; background: rgba(7, 22, 15, 0.72);
+            position: fixed; inset: 0; background: rgba(6, 20, 14, 0.72);
             z-index: 6000; display: flex; align-items: center; justify-content: center;
             backdrop-filter: blur(8px); padding: 18px;
         }
@@ -489,7 +499,7 @@
             border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none;
         }
         .sub-tab-item {
-            padding: 8px 18px; font-size: 0.8rem; font-weight: 600;
+            padding: 8px 18px; font-size: 0.78rem; font-weight: 600;
             border-radius: 999px; border: 1px solid var(--border);
             background: var(--card-bg); color: var(--text-muted); cursor: pointer;
             white-space: nowrap; text-transform: uppercase; letter-spacing: 0.6px;
@@ -503,7 +513,7 @@
             background: var(--glass);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 10px 34px rgba(13, 59, 38, 0.16);
+            box-shadow: 0 10px 34px rgba(10, 54, 34, 0.16);
             display: flex; justify-content: space-around; align-items: center;
             z-index: 5000; border: 1px solid var(--border);
             border-radius: 24px; padding: 8px 6px;
@@ -511,9 +521,9 @@
         .nav-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             flex: 1; color: var(--text-muted); text-decoration: none; cursor: pointer;
-            padding: 6px 4px; border-radius: 16px; transition: 0.25s; position: relative;
+            padding: 6px 4px; border-radius: 16px; transition: 0.2s; position: relative;
         }
-        .nav-item svg { width: 21px; height: 21px; fill: currentColor; margin-bottom: 3px; transition: 0.25s; }
+        .nav-item svg { width: 21px; height: 21px; fill: currentColor; margin-bottom: 3px; }
         .nav-item span { font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
         .nav-item.active { background: var(--emerald-soft); color: var(--emerald); }
         [data-theme="dark"] .nav-item.active { color: var(--gold-light); }
@@ -527,7 +537,7 @@
 
         /* FOOTER */
         #site-footer {
-            background: var(--emerald-dark); color: #FBF9F4;
+            background: var(--emerald-dark); color: #FAF6EE;
             text-align: center; padding: 36px 20px 44px;
             margin-top: 20px; border-radius: 28px 28px 0 0;
         }
@@ -546,7 +556,7 @@
 <header>
     <div class="h-row">
         <div class="brand-wrap" onclick="restoreHome()">
-            <img src="logo.png" class="h-logo" onerror="this.src='https://via.placeholder.com/45x45/faf9f6/0D3B26?text=AN'">
+            <img src="logo.png" class="h-logo" onerror="this.src='https://via.placeholder.com/45x45/faf6ee/0A3622?text=AN'">
             <div class="h-text">Ayursiddhit<span>Dr. Prasiddhi Patil</span></div>
         </div>
         <div class="h-actions">
@@ -564,7 +574,7 @@
 
 <div id="t-offer-banner">Complimentary Shipping on orders above ₹<span id="banner-threshold">800</span></div>
 
-<!-- 3D BOTANICAL HERO STAGE -->
+<!-- AMBIENT 3D BOTANICAL HERO -->
 <div id="hero-3d-wrapper">
     <div class="hero-3d-stage">
         <canvas id="ayur-3d-canvas"></canvas>
@@ -609,14 +619,14 @@
 
 <footer id="site-footer">
     <img src="logo.png" style="width: 44px; height: 44px; border-radius: 50%; margin-bottom: 12px; border: 1.5px solid var(--gold); background:#fff;">
-    <p class="serif" style="margin: 0 0 18px; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light);">Ayursiddhit Naturals</p>
+    <p class="serif" style="margin: 0 0 18px; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light);">Ayursiddhit Naturals</p>
     <div style="display: flex; justify-content: center; gap: 18px; margin-bottom: 22px; flex-wrap: wrap;">
         <a href="#" onclick="showAbout(); return false;" style="color: var(--gold-light); text-decoration: none; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase;">Our Story</a>
         <a href="#" onclick="showPolicy('contact'); return false;" style="color: var(--gold-light); text-decoration: none; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase;">Contact</a>
         <a href="#" onclick="showPolicy('refund'); return false;" style="color: var(--gold-light); text-decoration: none; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase;">Refunds</a>
         <a href="#" onclick="showPolicy('terms'); return false;" style="color: var(--gold-light); text-decoration: none; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase;">Terms</a>
     </div>
-    <p style="margin: 0; color: rgba(251,249,244,0.45); font-size: 0.72rem; letter-spacing: 0.8px;">© 2026 Ayursiddhit Naturals. All Rights Reserved.</p>
+    <p style="margin: 0; color: rgba(250,246,238,0.45); font-size: 0.72rem; letter-spacing: 0.8px;">© 2026 Ayursiddhit Naturals. All Rights Reserved.</p>
 </footer>
 
 <!-- VIDEOS VIEW -->
@@ -634,13 +644,13 @@
     </div>
     <div style="padding: 16px;">
         <div id="lms-panel-mybatches" class="lms-panel-view">
-            <h3 style="margin-top: 0; font-size: 1.2rem;">Active Regimens</h3>
+            <h3 style="margin-top: 0; font-size: 1.25rem;">Active Regimens</h3>
             <div id="student-unlocked-batches-grid">
                 <p style="color: var(--text-muted); text-align: center; padding: 36px 16px; font-size: 0.9rem;">You haven't enrolled in any clinical regimens yet.</p>
             </div>
         </div>
         <div id="lms-panel-library" class="lms-panel-view hidden">
-            <h3 style="margin-top: 0; font-size: 1.2rem;">Clinical Archive</h3>
+            <h3 style="margin-top: 0; font-size: 1.25rem;">Clinical Archive</h3>
             <div id="student-historical-recordings-list">
                 <p style="color: var(--text-muted); text-align: center; padding: 36px 16px; font-size: 0.9rem;">Your completed session materials will appear here.</p>
             </div>
@@ -657,14 +667,14 @@
 
         <div id="login-button-container" style="display:none; margin-top: 16px; text-align: center;">
             <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">Sign in to view your order history and VIP benefits.</p>
-            <button onclick="login()" style="width: 100%; background: #fff; color: #1C2420; border: 1px solid var(--border); padding: 13px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-sm);">
+            <button onclick="login()" style="width: 100%; background: #fff; color: #18221D; border: 1px solid var(--border); padding: 13px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-sm);">
                 <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
                 Continue with Google
             </button>
         </div>
 
         <div id="logged-in-profile-content">
-            <h3 style="margin: 20px 0 12px; font-size: 1.15rem;">Order History</h3>
+            <h3 style="margin: 20px 0 12px; font-size: 1.2rem;">Order History</h3>
             <div id="prof-orders-list" style="font-size: 0.92rem;">Indexing records...</div>
             <button onclick="logoutUser()" style="background: transparent; color: var(--crimson); border: 1px solid rgba(155,28,28,0.3); width: 100%; padding: 13px; border-radius: 12px; font-weight: 600; margin-top: 24px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 0.82rem;">Sign Out</button>
         </div>
@@ -683,9 +693,9 @@
     <div class="surface-card">
         <div id="modal-image-container"></div>
 
-        <h2 id="modal-name" style="margin: 14px 0 6px; font-size: 1.55rem; line-height: 1.25;"></h2>
+        <h2 id="modal-name" style="margin: 14px 0 6px; font-size: 1.65rem; line-height: 1.2;"></h2>
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 18px;">
-            <h3 id="modal-price" style="color: var(--emerald); margin: 0; font-size: 1.35rem; font-family:'Outfit', sans-serif; font-weight: 700;"></h3>
+            <h3 id="modal-price" style="color: var(--emerald); margin: 0; font-size: 1.35rem; font-family:'Plus Jakarta Sans', sans-serif; font-weight: 700;"></h3>
             <div style="font-size: 0.88rem;"><span id="modal-rating-avg" style="color: var(--gold); font-weight: 700;">⭐ 5.0</span> <span id="modal-rating-count" style="color: var(--text-muted);"></span></div>
         </div>
 
@@ -712,7 +722,7 @@
         </div>
 
         <hr style="border:0; border-top:1px solid var(--border); margin: 28px 0;">
-        <h3 style="margin: 0 0 14px; font-size: 1.2rem;">Patient Reviews</h3>
+        <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Patient Reviews</h3>
         <div id="modal-reviews-list" style="margin-bottom: 24px; font-size: 0.92rem;"></div>
 
         <div style="background: var(--bg); padding: 18px; border-radius: 14px; border: 1px solid var(--border);">
@@ -748,7 +758,7 @@
             <textarea id="b2b-address" placeholder="Complete Registered Address *" rows="2" style="grid-column: 1 / -1;" required></textarea>
         </div>
 
-        <h3 style="margin: 18px 0 12px; font-size: 1.15rem;">Procurement List</h3>
+        <h3 style="margin: 18px 0 12px; font-size: 1.2rem;">Procurement List</h3>
         <div id="b2b-product-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
 
         <div style="background: var(--bg); padding: 16px; border-radius: 14px; border: 1px solid var(--border);">
@@ -853,7 +863,7 @@
         <h2 style="margin: 0 0 4px;">Enhance Your Ritual</h2>
         <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0 0 20px;">Complete your clinical regimen at a special price.</p>
         <img id="up-img" class="upsell-img" src="">
-        <h3 id="up-name" style="margin: 0 0 6px; font-size: 1.15rem;"></h3>
+        <h3 id="up-name" style="margin: 0 0 6px; font-size: 1.2rem;"></h3>
         <div class="upsell-price"><strike id="up-old-price"></strike> ₹<span id="up-new-price"></span></div>
         <button id="up-btn" class="btn-buy" style="width:100%; padding: 14px;">Add to Ritual</button>
         <button onclick="skipUpsell()" style="background:none; border:none; color: var(--text-muted); font-size:0.78rem; margin-top:16px; cursor:pointer; text-transform: uppercase; letter-spacing: 1px;">Proceed to Checkout</button>
@@ -874,12 +884,12 @@
 </div>
 
 <!-- VIP MEMBERSHIP POPUP -->
-<div id="premium-popup" style="display: none; position: fixed; inset: 0; background: rgba(7, 22, 15, 0.76); z-index: 10000; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(8px);">
+<div id="premium-popup" style="display: none; position: fixed; inset: 0; background: rgba(6, 20, 14, 0.76); z-index: 10000; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(8px);">
     <div class="modal-card" style="padding: 0; overflow: hidden;">
         <div style="background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); padding: 24px 20px; color: #fff; position: relative;">
             <button onclick="closePremiumPopup()" style="position: absolute; top: 12px; right: 14px; background: rgba(255,255,255,0.15); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer;">&times;</button>
             <span style="font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); font-weight: 600;">Ayursiddhit Circle</span>
-            <h2 style="margin: 6px 0 4px; color: #fff; font-size: 1.45rem;">VIP Privilege</h2>
+            <h2 style="margin: 6px 0 4px; color: #fff; font-size: 1.55rem;">VIP Privilege</h2>
             <p style="margin: 0; font-size: 0.82rem; color: rgba(255,255,255,0.78);">Unlock exclusive clinical benefits</p>
         </div>
         <div style="padding: 20px;">
@@ -948,7 +958,7 @@
 </script>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-<!-- 3D BOTANICAL ENGINE (THREE.JS + GSAP) -->
+<!-- AMBIENT 3D BOTANICAL ENGINE (NO DEVICE ORIENTATION WOBBLE) -->
 <script>
     (function initAyur3D() {
         const canvas = document.getElementById('ayur-3d-canvas');
@@ -965,10 +975,9 @@
         group.position.x = 1.25;
         scene.add(group);
 
-        // Golden Botanical Core Geometry (Icosahedron + Orbital Rings + Floating Gold Pollen)
         const coreGeo = new THREE.IcosahedronGeometry(0.95, 1);
         const coreMat = new THREE.MeshStandardMaterial({
-            color: 0xC9A24D,
+            color: 0xC89D46,
             metalness: 0.78,
             roughness: 0.22,
             wireframe: true
@@ -976,17 +985,17 @@
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         group.add(coreMesh);
 
-        const innerGeo = new THREE.OctahedronGeometry(0.58, 0);
+        const innerGeo = new THREE.OctahedronGeometry(0.56, 0);
         const innerMat = new THREE.MeshStandardMaterial({
-            color: 0xE8D29B,
+            color: 0xEBD49E,
             metalness: 0.85,
             roughness: 0.15
         });
         const innerMesh = new THREE.Mesh(innerGeo, innerMat);
         group.add(innerMesh);
 
-        const ringGeo = new THREE.TorusGeometry(1.38, 0.022, 16, 80);
-        const ringMat = new THREE.MeshStandardMaterial({ color: 0xE8D29B, metalness: 0.9, roughness: 0.18 });
+        const ringGeo = new THREE.TorusGeometry(1.36, 0.02, 16, 80);
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0xEBD49E, metalness: 0.9, roughness: 0.18 });
         const ring1 = new THREE.Mesh(ringGeo, ringMat);
         ring1.rotation.x = Math.PI / 3;
         group.add(ring1);
@@ -995,8 +1004,7 @@
         ring2.rotation.y = Math.PI / 3;
         group.add(ring2);
 
-        // Floating Golden Botanical Particles
-        const pCount = 55;
+        const pCount = 45;
         const pGeo = new THREE.BufferGeometry();
         const pPos = new Float32Array(pCount * 3);
         for (let i = 0; i < pCount * 3; i += 3) {
@@ -1005,13 +1013,11 @@
             pPos[i + 2] = (Math.random() - 0.5) * 3.0;
         }
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({ color: 0xE8D29B, size: 0.055, transparent: true, opacity: 0.85 });
+        const pMat = new THREE.PointsMaterial({ color: 0xEBD49E, size: 0.05, transparent: true, opacity: 0.8 });
         const particles = new THREE.Points(pGeo, pMat);
         scene.add(particles);
 
-        // Studio Lighting
-        const ambient = new THREE.AmbientLight(0xffffff, 0.65);
-        scene.add(ambient);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
         const keyLight = new THREE.PointLight(0xFFE4A3, 2.2, 20);
         keyLight.position.set(3, 3, 4);
         scene.add(keyLight);
@@ -1032,33 +1038,24 @@
         resize3D();
         window.addEventListener('resize', resize3D);
 
-        let targetX = 0, targetY = 0;
-        window.addEventListener('pointermove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
-        }, { passive: true });
-
         function animate() {
             requestAnimationFrame(animate);
             const heroWrap = document.getElementById('hero-3d-wrapper');
             if (heroWrap && heroWrap.classList.contains('hidden')) return;
 
-            coreMesh.rotation.y += 0.006;
-            coreMesh.rotation.x += 0.003;
-            innerMesh.rotation.y -= 0.01;
-            ring1.rotation.z += 0.007;
-            ring2.rotation.z -= 0.005;
-            particles.rotation.y += 0.0015;
-
-            group.rotation.y += (targetX - group.rotation.y) * 0.05;
-            group.rotation.x += (targetY - group.rotation.x) * 0.05;
+            coreMesh.rotation.y += 0.005;
+            coreMesh.rotation.x += 0.0025;
+            innerMesh.rotation.y -= 0.008;
+            ring1.rotation.z += 0.006;
+            ring2.rotation.z -= 0.004;
+            particles.rotation.y += 0.0012;
 
             renderer.render(scene, camera);
         }
         animate();
 
         if (typeof gsap !== 'undefined') {
-            gsap.from('.hero-3d-content > *', { y: 18, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power3.out' });
+            gsap.from('.hero-3d-content > *', { y: 16, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' });
         }
     })();
 </script>
@@ -1124,7 +1121,7 @@
         alertBox.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><span style="font-size:1.2rem;">${icon}</span><span style="font-size:0.88rem; font-weight:500;">${message}</span></div>`;
         Object.assign(alertBox.style, {
             position: 'fixed', bottom: '92px', left: '50%', transform: 'translateX(-50%) translateY(30px)',
-            background: 'var(--emerald-dark)', color: '#FBF9F4', border: '1px solid var(--gold)',
+            background: 'var(--emerald-dark)', color: '#FAF6EE', border: '1px solid var(--gold)',
             padding: '12px 20px', borderRadius: '999px', boxShadow: '0 10px 30px rgba(0,0,0,0.22)',
             zIndex: '9999', opacity: '0', transition: 'all 0.35s ease', width: 'max-content', maxWidth: '90%'
         });
@@ -1239,7 +1236,7 @@
 
     // AUTH
     window.login = () => setPersistence(auth, browserLocalPersistence).then(() => signInWithPopup(auth, provider)).catch(e => console.error(e));
-    window.logoutUser = () => auth.signOut().then(() => { window.closeProfile(); window.isUserVIP = false; render(); });
+    window.logoutUser = () => auth.signOut().then(() => { window.closeProfile(); window.isUserVIP = false; render(false); });
 
     window.handleAccountClick = () => {
         window.resetViews();
@@ -1279,7 +1276,7 @@
             document.getElementById('logged-in-profile-content').style.display = 'none';
             if (profDisplay) profDisplay.innerText = "Guest";
         }
-        render();
+        render(false);
         if (!document.getElementById('cart-view').classList.contains('hidden')) window.renderCart();
     });
 
@@ -1352,7 +1349,7 @@
                     const mediaHtml = embedUrl.includes('youtube.com/embed/')
                         ? `<iframe width="100%" height="230" src="${embedUrl}" title="${v.title}" frameborder="0" allowfullscreen style="border-radius:12px;"></iframe>`
                         : `<a href="${v.link}" target="_blank" class="btn-buy" style="display:block; text-decoration:none; text-align:center;">Watch Insight</a>`;
-                    vList.innerHTML += `<div class="surface-card"><h3 style="margin:0 0 14px; font-size:1.1rem;">${v.title}</h3>${mediaHtml}</div>`;
+                    vList.innerHTML += `<div class="surface-card"><h3 style="margin:0 0 14px; font-size:1.15rem;">${v.title}</h3>${mediaHtml}</div>`;
                 });
             }
         } catch (e) {}
@@ -1418,7 +1415,7 @@
         } catch (e) {}
     }
 
-    // RENDER PRODUCTS + 3D TILT + GSAP STAGGER
+    // RENDER PRODUCTS (ROCK-SOLID + GSAP ENTRANCE)
     function render(animateCards = false) {
         const grid = document.getElementById('main-view');
         grid.innerHTML = '';
@@ -1457,11 +1454,8 @@
         });
 
         const cards = document.querySelectorAll('.p-card');
-        if (typeof VanillaTilt !== 'undefined' && cards.length) {
-            VanillaTilt.init(cards, { max: 10, speed: 400, glare: true, "max-glare": 0.22, scale: 1.02 });
-        }
         if (animateCards && typeof gsap !== 'undefined' && cards.length) {
-            gsap.from(cards, { y: 24, opacity: 0, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,transform' });
+            gsap.from(cards, { y: 20, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out', clearProps: 'opacity,transform' });
         }
     }
 
@@ -1762,7 +1756,7 @@
         const rzp = new Razorpay({
             key: "rzp_live_SeWOakhF098GMI", amount: finalTotal * 100, currency: "INR",
             name: "Ayursiddhit Naturals", image: "logo.png",
-            prefill: { name: d.name, contact: d.phone }, theme: { color: "#0D3B26" },
+            prefill: { name: d.name, contact: d.phone }, theme: { color: "#0A3622" },
             handler: async (response) => {
                 let msg = `[PREPAID ORDER]\n\nPayment ID: ${response.razorpay_payment_id}\nCustomer: ${d.name}\nPaid: ₹${finalTotal}\nAddress: ${fullAddress}\n\nItems:\n${orderSummary}`;
                 try { await addDoc(collection(db, "orders"), { uid: window.currentUser.uid, name: d.name, phone: d.phone, items: orderSummary, total: finalTotal, status: 'Processing', payment_id: response.razorpay_payment_id, date: new Date().toISOString(), address: fullAddress, cartData: cart }); } catch (err) {}
@@ -1831,7 +1825,7 @@
         const rzpB2B = new Razorpay({
             key: "rzp_live_SeWOakhF098GMI", amount: finalGrandTotal * 100, currency: "INR",
             name: "Ayursiddhit Naturals", description: "Wholesale Procurement", image: "logo.png",
-            prefill: { name: owner, contact: phone }, theme: { color: "#0D3B26" },
+            prefill: { name: owner, contact: phone }, theme: { color: "#0A3622" },
             handler: async (response) => {
                 const paidMsg = `[WHOLESALE ORDER]\n\nID: ${response.razorpay_payment_id}\nPartner: ${store} (${owner})\nPhone: ${phone}\nAddress: ${addr}, ${city} - ${pin}\n\n${orderSummary}Units: ${totalQty}\nTotal Paid: ₹${finalGrandTotal}`;
                 window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(paidMsg)}`);
@@ -1852,7 +1846,7 @@
         try {
             const snap = await getDocs(collection(db, "Batches"));
             if (snap.empty) { container.innerHTML = "<p style='color:var(--text-muted); text-align:center; padding:24px;'>No clinical regimens listed currently.</p>"; return; }
-            let unlockedHtml = "", storeHtml = "<h3 style='margin:24px 0 12px; font-size:1.15rem;'>Available Regimens</h3>";
+            let unlockedHtml = "", storeHtml = "<h3 style='margin:24px 0 12px; font-size:1.2rem;'>Available Regimens</h3>";
             const uid = window.currentUser ? window.currentUser.uid : null;
             snap.forEach(d => {
                 const data = d.data(), batchId = d.id;
@@ -1867,7 +1861,7 @@
                 <div class="surface-card" style="padding:0; overflow:hidden;">
                     <img src="${data.bannerUrl || 'logo.png'}" style="width:100%; height:150px; object-fit:cover; display:block;">
                     <div style="padding:16px;">
-                        <h3 style="margin:0 0 10px; font-size:1.15rem;">${data.title || 'Clinical Regimen'}</h3>
+                        <h3 style="margin:0 0 10px; font-size:1.2rem;">${data.title || 'Clinical Regimen'}</h3>
                         <p style="margin:0 0 12px; font-size:0.82rem; color:var(--text-muted);">Starts: <b>${data.Workshop_start || 'TBA'}</b> • Closes: <b>${data.RegClose || 'TBA'}</b></p>
                         ${btnHtml}
                     </div>
@@ -1888,7 +1882,7 @@
         modal.innerHTML = `
             <div style="background:var(--card-bg); padding:16px; position:sticky; top:0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px;">
                 <button onclick="document.getElementById('pw-library-modal').style.display='none'" class="icon-pill-btn">&times;</button>
-                <div><h3 style="margin:0; font-size:1.1rem;">${batchTitle}</h3><span style="font-size:0.75rem; color:var(--text-muted);">Clinical Archive</span></div>
+                <div><h3 style="margin:0; font-size:1.15rem;">${batchTitle}</h3><span style="font-size:0.75rem; color:var(--text-muted);">Clinical Archive</span></div>
             </div>
             <div id="library-folders-container" style="padding:18px; display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:14px;"></div>`;
         modal.style.display = 'flex';
@@ -1903,7 +1897,7 @@
     window.payForBatch = (batchId, title, amount) => {
         if (!window.currentUser) { window.showBeautifulAlert("Please sign in to enroll.", "🔒"); return window.login(); }
         new Razorpay({
-            key: "rzp_live_SeWOakhF098GMI", amount: amount * 100, currency: "INR", name: "Ayursiddhit Naturals", description: "Enrollment: " + title, theme: { color: "#0D3B26" },
+            key: "rzp_live_SeWOakhF098GMI", amount: amount * 100, currency: "INR", name: "Ayursiddhit Naturals", description: "Enrollment: " + title, theme: { color: "#0A3622" },
             handler: async () => {
                 await updateDoc(doc(db, "Batches", batchId), { enrolledStudents: arrayUnion(window.currentUser.uid) });
                 window.loadLMSBatches(); window.showBeautifulAlert("Enrolled successfully!", "✓");
