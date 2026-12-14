@@ -19,6 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
+    <!-- 3D & Motion Engines -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- Payments & Live SDK -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
 
@@ -37,21 +43,21 @@
             --text: #1C2420;
             --text-muted: #6B7570;
             --border: #E8E2D5;
-            --glass: rgba(251, 249, 244, 0.86);
+            --glass: rgba(251, 249, 244, 0.85);
             --shadow-sm: 0 4px 16px rgba(13, 59, 38, 0.05);
-            --shadow-md: 0 12px 32px rgba(13, 59, 38, 0.09);
+            --shadow-md: 0 14px 36px rgba(13, 59, 38, 0.11);
             --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 22px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
         }
 
         [data-theme="dark"] {
             --emerald: #175C3B;
-            --emerald-dark: #0E3D26;
+            --emerald-dark: #0A1E14;
             --emerald-soft: rgba(23, 92, 59, 0.22);
             --gold: #D9B664;
             --gold-light: #F0D99B;
-            --gold-soft: rgba(217, 182, 100, 0.15);
+            --gold-soft: rgba(217, 182, 100, 0.16);
             --bg: #0B120E;
             --bg-elevated: #121D17;
             --card-bg: #142019;
@@ -59,8 +65,8 @@
             --text-muted: #98A69E;
             --border: #223329;
             --glass: rgba(11, 18, 14, 0.88);
-            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -75,7 +81,7 @@
             font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
-            transition: background 0.3s ease, color 0.3s ease;
+            transition: background 0.35s ease, color 0.35s ease;
             overflow-x: hidden;
             overscroll-behavior-x: none;
         }
@@ -119,8 +125,8 @@
         /* GLASS HEADER */
         header {
             background: var(--glass);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 12px 16px;
             position: sticky;
             top: 0;
@@ -129,8 +135,8 @@
         }
         .h-row { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 10px; }
         .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .h-logo { height: 40px; width: 40px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; box-shadow: 0 2px 8px rgba(201,162,77,0.25); }
-        .h-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; line-height: 1.1; color: var(--emerald); letter-spacing: 0.2px; }
+        .h-logo { height: 42px; width: 42px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; object-fit: cover; box-shadow: 0 4px 14px rgba(201,162,77,0.3); }
+        .h-text { font-family: 'Playfair Display', serif; font-size: 1.22rem; font-weight: 700; line-height: 1.1; color: var(--emerald); letter-spacing: 0.2px; }
         [data-theme="dark"] .h-text { color: var(--gold-light); }
         .h-text span { font-family: 'Outfit', sans-serif; color: var(--gold); font-size: 0.62rem; display: block; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 2px; }
         .h-actions { display: flex; align-items: center; gap: 8px; }
@@ -164,7 +170,7 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            position: sticky; top: 65px; z-index: 1900;
+            position: sticky; top: 67px; z-index: 1900;
             max-width: 1200px; margin: 0 auto;
         }
         .tab-btn-main {
@@ -175,7 +181,7 @@
         }
         .tab-btn-main.active {
             background: var(--emerald); color: var(--gold-light);
-            font-weight: 600; box-shadow: 0 4px 12px rgba(13, 59, 38, 0.22);
+            font-weight: 600; box-shadow: 0 4px 14px rgba(13, 59, 38, 0.24);
         }
         .tab-btn-main.inactive { color: var(--text-muted); background: transparent; }
 
@@ -192,16 +198,73 @@
         }
         [data-theme="dark"] #t-offer-banner { color: var(--gold-light); }
 
+        /* 3D INTERACTIVE HERO STAGE */
+        .hero-3d-stage {
+            position: relative;
+            margin: 14px 16px 4px;
+            max-width: 1168px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 190px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: radial-gradient(circle at 75% 35%, #175C3B 0%, #09291A 65%, #05180F 100%);
+            border: 1px solid rgba(201, 162, 77, 0.35);
+            box-shadow: 0 16px 38px rgba(13, 59, 38, 0.18);
+            display: flex;
+            align-items: center;
+            padding: 20px 22px;
+        }
+        @media (min-width: 768px) {
+            .hero-3d-stage { height: 230px; padding: 28px 36px; margin-left: auto; margin-right: auto; }
+        }
+        #ayur-3d-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+        .hero-3d-content {
+            position: relative;
+            z-index: 2;
+            max-width: 62%;
+            pointer-events: none;
+        }
+        .hero-kicker {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            background: rgba(201, 162, 77, 0.14);
+            border: 1px solid rgba(201, 162, 77, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .hero-3d-content h1 {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            line-height: 1.2;
+            color: #FBF9F4;
+            font-weight: 600;
+        }
+        @media (min-width: 768px) { .hero-3d-content h1 { font-size: 1.85rem; } }
+        .hero-3d-content p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: rgba(251, 249, 244, 0.78);
+            line-height: 1.45;
+        }
+
         /* SEARCH & CATEGORY PILLS */
-        #search-section { padding: 14px 16px 6px; max-width: 1200px; margin: 0 auto; }
+        #search-section { padding: 12px 16px 6px; max-width: 1200px; margin: 0 auto; }
         .search-container { position: relative; }
-        .search-input-wrap {
-            position: relative; display: flex; align-items: center;
-        }
-        .search-icon {
-            position: absolute; left: 14px; width: 17px; height: 17px;
-            fill: var(--text-muted); pointer-events: none; z-index: 1002;
-        }
+        .search-input-wrap { position: relative; display: flex; align-items: center; }
+        .search-icon { position: absolute; left: 14px; width: 17px; height: 17px; fill: var(--text-muted); pointer-events: none; z-index: 1002; }
         #search-box {
             margin: 0; width: 100%; border: 1px solid var(--border);
             border-radius: 14px; padding: 12px 16px 12px 42px;
@@ -216,10 +279,7 @@
             max-height: 300px; overflow-y: auto; border: 1px solid var(--border);
         }
 
-        .cat-scroll {
-            display: flex; gap: 8px; overflow-x: auto;
-            margin-top: 12px; padding-bottom: 4px; scrollbar-width: none;
-        }
+        .cat-scroll { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; scrollbar-width: none; }
         .cat-scroll::-webkit-scrollbar { display: none; }
         .cat-btn {
             background: var(--card-bg); color: var(--text-muted);
@@ -233,7 +293,7 @@
             border-color: var(--emerald); font-weight: 600;
         }
 
-        /* HERO BANNERS */
+        /* DYNAMIC IMAGE BANNERS */
         #dynamic-image-ads { width: 100%; overflow: hidden; padding: 12px 16px 0; max-width: 1200px; margin: 0 auto; }
         .image-ad-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); width: 100%; }
         .image-ad-slide { min-width: 100%; }
@@ -253,10 +313,11 @@
         }
         .trust-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 
-        /* PRODUCT GRID */
+        /* 3D PRODUCT GRID */
         .product-grid {
             display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 12px; padding: 12px 16px 24px; max-width: 1200px; margin: 0 auto;
+            gap: 13px; padding: 12px 16px 24px; max-width: 1200px; margin: 0 auto;
+            perspective: 1000px;
         }
         @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; } }
 
@@ -264,15 +325,20 @@
             background: var(--card-bg); border-radius: var(--radius-md);
             border: 1px solid var(--border); box-shadow: var(--shadow-sm);
             overflow: hidden; display: flex; flex-direction: column;
-            transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative;
+            transform-style: preserve-3d;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
         }
-        .p-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .p-card:hover {
+            box-shadow: 0 18px 38px rgba(13, 59, 38, 0.14);
+            border-color: rgba(201, 162, 77, 0.55);
+        }
         .p-img-container {
             position: relative; width: 100%; padding-top: 100%;
             cursor: pointer; background: var(--bg-elevated); overflow: hidden;
         }
-        .p-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-        .p-card:hover .p-img { transform: scale(1.04); }
+        .p-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .p-card:hover .p-img { transform: scale(1.06); }
 
         .p-badge {
             position: absolute; top: 8px; left: 8px;
@@ -280,10 +346,11 @@
             color: var(--emerald); padding: 4px 9px; border-radius: 999px;
             font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
             letter-spacing: 0.6px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transform: translateZ(16px);
         }
         .p-badge.vip-badge { background: var(--emerald); color: var(--gold-light); }
 
-        .p-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
+        .p-details { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; transform: translateZ(10px); }
         .p-details h4 {
             margin: 0 0 6px; font-family: 'Playfair Display', serif;
             font-size: 0.95rem; font-weight: 600; color: var(--text);
@@ -304,10 +371,12 @@
         }
         [data-theme="dark"] .btn-cart { color: var(--gold-light); border-color: var(--border); }
         .btn-buy {
-            background: var(--emerald); border: 1px solid var(--emerald);
+            background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+            border: 1px solid var(--emerald);
             color: var(--gold-light); padding: 9px 6px; border-radius: var(--radius-sm);
             font-weight: 600; flex: 1.15; font-size: 0.76rem; cursor: pointer;
             transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(13, 59, 38, 0.18);
         }
         .btn-buy:active, .btn-cart:active { transform: scale(0.96); }
 
@@ -495,6 +564,18 @@
 
 <div id="t-offer-banner">Complimentary Shipping on orders above ₹<span id="banner-threshold">800</span></div>
 
+<!-- 3D BOTANICAL HERO STAGE -->
+<div id="hero-3d-wrapper">
+    <div class="hero-3d-stage">
+        <canvas id="ayur-3d-canvas"></canvas>
+        <div class="hero-3d-content">
+            <span class="hero-kicker">Clinical Ayurveda</span>
+            <h1>Pure Botanical Healing</h1>
+            <p>Doctor-formulated artisanal skincare &amp; hair elixirs crafted in small batches.</p>
+        </div>
+    </div>
+</div>
+
 <div id="search-section">
     <div class="search-container">
         <div class="search-input-wrap">
@@ -656,7 +737,7 @@
     <button onclick="restoreHome()" class="back-btn">← Back</button>
     <div class="surface-card">
         <h2 style="margin: 0 0 6px;">Wholesale Portal</h2>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 20px;">Bulk procurement for verified clinics & retail partners (min. 20 units).</p>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 20px;">Bulk procurement for verified clinics &amp; retail partners (min. 20 units).</p>
 
         <div class="form-grid">
             <input type="text" id="b2b-store" placeholder="Clinic / Retail Name *" required>
@@ -674,7 +755,7 @@
             <p style="display:flex; justify-content:space-between; margin: 6px 0; font-size: 0.88rem;">Total Units <b id="b2b-total-qty">0</b></p>
             <p style="display:flex; justify-content:space-between; margin: 6px 0; font-size: 0.88rem;">Gross Value <span id="b2b-mrp">₹0</span></p>
             <p style="display:flex; justify-content:space-between; margin: 6px 0; color: var(--emerald); font-weight: 600; font-size: 0.88rem;">Margin Applied (<span id="b2b-margin-percent">0%</span>) <span id="b2b-discount">-₹0</span></p>
-            <p style="margin: 8px 0 0; color: var(--text-muted); font-size: 0.72rem;">*Taxes & logistics calculated at payment.</p>
+            <p style="margin: 8px 0 0; color: var(--text-muted); font-size: 0.72rem;">*Taxes &amp; logistics calculated at payment.</p>
             <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
             <div style="display:flex; justify-content:space-between; font-weight: 700; font-size: 1.15rem;">
                 <span>Total Due</span><span id="b2b-total">₹0</span>
@@ -817,7 +898,7 @@
     </div>
 </div>
 
-<!-- FLOATING BOTTOM NAVIGATION -->
+<!-- FLOATING GLASS BOTTOM DOCK -->
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="activateNav(this); restoreHome();">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -866,6 +947,121 @@
     }
 </script>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- 3D BOTANICAL ENGINE (THREE.JS + GSAP) -->
+<script>
+    (function initAyur3D() {
+        const canvas = document.getElementById('ayur-3d-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, 2, 0.1, 100);
+        camera.position.set(0, 0, 5.2);
+
+        const group = new THREE.Group();
+        group.position.x = 1.25;
+        scene.add(group);
+
+        // Golden Botanical Core Geometry (Icosahedron + Orbital Rings + Floating Gold Pollen)
+        const coreGeo = new THREE.IcosahedronGeometry(0.95, 1);
+        const coreMat = new THREE.MeshStandardMaterial({
+            color: 0xC9A24D,
+            metalness: 0.78,
+            roughness: 0.22,
+            wireframe: true
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        group.add(coreMesh);
+
+        const innerGeo = new THREE.OctahedronGeometry(0.58, 0);
+        const innerMat = new THREE.MeshStandardMaterial({
+            color: 0xE8D29B,
+            metalness: 0.85,
+            roughness: 0.15
+        });
+        const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+        group.add(innerMesh);
+
+        const ringGeo = new THREE.TorusGeometry(1.38, 0.022, 16, 80);
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0xE8D29B, metalness: 0.9, roughness: 0.18 });
+        const ring1 = new THREE.Mesh(ringGeo, ringMat);
+        ring1.rotation.x = Math.PI / 3;
+        group.add(ring1);
+
+        const ring2 = new THREE.Mesh(ringGeo, ringMat);
+        ring2.rotation.y = Math.PI / 3;
+        group.add(ring2);
+
+        // Floating Golden Botanical Particles
+        const pCount = 55;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i += 3) {
+            pPos[i] = (Math.random() - 0.5) * 6.5;
+            pPos[i + 1] = (Math.random() - 0.5) * 3.5;
+            pPos[i + 2] = (Math.random() - 0.5) * 3.0;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0xE8D29B, size: 0.055, transparent: true, opacity: 0.85 });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Studio Lighting
+        const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+        scene.add(ambient);
+        const keyLight = new THREE.PointLight(0xFFE4A3, 2.2, 20);
+        keyLight.position.set(3, 3, 4);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(0x2E8B57, 1.8, 20);
+        rimLight.position.set(-3, -2, 3);
+        scene.add(rimLight);
+
+        function resize3D() {
+            const box = canvas.parentElement;
+            if (!box) return;
+            const w = box.clientWidth;
+            const h = box.clientHeight;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            group.position.x = w < 600 ? 1.15 : 1.75;
+        }
+        resize3D();
+        window.addEventListener('resize', resize3D);
+
+        let targetX = 0, targetY = 0;
+        window.addEventListener('pointermove', (e) => {
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+        }, { passive: true });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const heroWrap = document.getElementById('hero-3d-wrapper');
+            if (heroWrap && heroWrap.classList.contains('hidden')) return;
+
+            coreMesh.rotation.y += 0.006;
+            coreMesh.rotation.x += 0.003;
+            innerMesh.rotation.y -= 0.01;
+            ring1.rotation.z += 0.007;
+            ring2.rotation.z -= 0.005;
+            particles.rotation.y += 0.0015;
+
+            group.rotation.y += (targetX - group.rotation.y) * 0.05;
+            group.rotation.x += (targetY - group.rotation.x) * 0.05;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        if (typeof gsap !== 'undefined') {
+            gsap.from('.hero-3d-content > *', { y: 18, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power3.out' });
+        }
+    })();
+</script>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -940,7 +1136,7 @@
     // NAVIGATION
     window.resetViews = function() {
         clearInterval(window.productCarouselTimer);
-        ['main-toggle-bar', 't-offer-banner', 'home-top-section', 'main-view', 'product-view', 'cart-view', 'search-section', 'profile-view', 'about-view', 'policy-view', 'videos-view', 'workshops-view', 'b2b-view', 'site-footer', 'fullscreen-image-overlay'].forEach(window.hideSafe);
+        ['main-toggle-bar', 't-offer-banner', 'hero-3d-wrapper', 'home-top-section', 'main-view', 'product-view', 'cart-view', 'search-section', 'profile-view', 'about-view', 'policy-view', 'videos-view', 'workshops-view', 'b2b-view', 'site-footer', 'fullscreen-image-overlay'].forEach(window.hideSafe);
         window.closeConsult();
     };
 
@@ -960,7 +1156,7 @@
 
         if (tab === 'store') {
             if (tStore) tStore.className = 'tab-btn-main active';
-            ['home-top-section', 'search-section', 'main-view', 't-offer-banner', 'site-footer'].forEach(window.showSafe);
+            ['hero-3d-wrapper', 'home-top-section', 'search-section', 'main-view', 't-offer-banner', 'site-footer'].forEach(window.showSafe);
         } else if (tab === 'videos') {
             if (tVideos) tVideos.className = 'tab-btn-main active';
             window.showSafe('videos-view');
@@ -1140,7 +1336,7 @@
         try {
             const snap = await getDocs(collection(db, "products"));
             products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            render();
+            render(true);
         } catch (e) {}
 
         try {
@@ -1222,8 +1418,8 @@
         } catch (e) {}
     }
 
-    // RENDER PRODUCTS
-    function render() {
+    // RENDER PRODUCTS + 3D TILT + GSAP STAGGER
+    function render(animateCards = false) {
         const grid = document.getElementById('main-view');
         grid.innerHTML = '';
         products.forEach(p => {
@@ -1259,12 +1455,20 @@
                 </div>
             </div>`;
         });
+
+        const cards = document.querySelectorAll('.p-card');
+        if (typeof VanillaTilt !== 'undefined' && cards.length) {
+            VanillaTilt.init(cards, { max: 10, speed: 400, glare: true, "max-glare": 0.22, scale: 1.02 });
+        }
+        if (animateCards && typeof gsap !== 'undefined' && cards.length) {
+            gsap.from(cards, { y: 24, opacity: 0, duration: 0.55, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,transform' });
+        }
     }
 
     window.updateQty = (id, d) => {
         cart[id] = (cart[id] || 0) + d;
         if (cart[id] <= 0) delete cart[id];
-        render(); updateBadge(); window.renderCart();
+        render(false); updateBadge(); window.renderCart();
         if (window.currentModalProductId === id) document.getElementById('modal-qty').innerText = cart[id] || 0;
     };
 
@@ -1407,7 +1611,7 @@
             if (!p.reviews) p.reviews = [];
             p.reviews.push(newReview);
             document.getElementById('review-text').value = ''; fileInput.value = ''; document.getElementById('star5').checked = true;
-            renderReviews(p.reviews); render();
+            renderReviews(p.reviews); render(false);
             window.showBeautifulAlert("Review published!", "✓");
         } catch (e) { window.showBeautifulAlert("Could not submit review.", "✕"); }
         btn.innerText = "Submit Review"; btn.disabled = false;
@@ -1454,8 +1658,8 @@
         window.renderCart();
     };
 
-    window.updateCartQty = (id, newQty) => { const qty = parseInt(newQty); if (qty > 0) cart[id] = qty; else delete cart[id]; render(); updateBadge(); window.renderCart(); };
-    window.removeFromCart = (id) => { delete cart[id]; render(); updateBadge(); window.renderCart(); };
+    window.updateCartQty = (id, newQty) => { const qty = parseInt(newQty); if (qty > 0) cart[id] = qty; else delete cart[id]; render(false); updateBadge(); window.renderCart(); };
+    window.removeFromCart = (id) => { delete cart[id]; render(false); updateBadge(); window.renderCart(); };
 
     window.renderCart = function() {
         const list = document.getElementById('cart-list');
